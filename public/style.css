@@ -1,0 +1,790 @@
+:root {
+    --primary: #2ecc71;
+    --primary-dark: #27ae60;
+    --secondary: #3498db;
+    --accent: #f1c40f;
+    --danger: #e74c3c;
+    --dark: #2c3e50;
+    --light: #ecf0f1;
+    --glass: rgba(255, 255, 255, 0.1);
+    --glass-border: rgba(255, 255, 255, 0.2);
+    --font-main: 'Outfit', sans-serif;
+    --font-title: 'Fredoka One', cursive;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none;
+}
+
+body {
+    background-color: #1a1a1a;
+    color: var(--light);
+    font-family: var(--font-main);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    width: 100vw;
+}
+
+#game-container {
+    position: relative;
+    width: 95vw;
+    max-width: 1600px;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    max-height: 85vh;
+    background: #000;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    overflow: hidden;
+    border: 8px solid #333;
+    outline: 4px solid #000;
+}
+
+#game-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    transition: background 1s ease;
+}
+
+/* Level 1: Park (Pixel Art Sky & Ground) */
+.bg-level-1 {
+    background-color: #55b4ff;
+    background-image: 
+        /* Grass Top */
+        linear-gradient(to top, #20a028 0, #20a028 11.11%, #38c038 11.11%, #38c038 13.33%, transparent 13.33%);
+    background-size: 100% 100%;
+    background-position: bottom;
+    background-repeat: no-repeat;
+}
+
+/* Level 1: Pixel Art Clouds */
+.bg-level-1::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-image:
+        /* Cloud 1 */
+        linear-gradient(to right, transparent 30px, white 30px, white 90px, transparent 90px),
+        linear-gradient(to right, transparent 10px, white 10px, white 110px, transparent 110px),
+        linear-gradient(to right, transparent 40px, #e0e0e0 40px, #e0e0e0 100px, transparent 100px),
+        /* Cloud 2 */
+        linear-gradient(to right, transparent 270px, white 270px, white 310px, transparent 310px),
+        linear-gradient(to right, transparent 250px, white 250px, white 330px, transparent 330px),
+        linear-gradient(to right, transparent 260px, #e0e0e0 260px, #e0e0e0 320px, transparent 320px);
+    background-size: 
+        400px 20px, 400px 20px, 400px 10px, /* Cloud 1 */
+        400px 16px, 400px 16px, 400px 8px; /* Cloud 2 */
+    background-position:
+        var(--scroll-clouds, 0px) 40px, var(--scroll-clouds, 0px) 60px, var(--scroll-clouds, 0px) 80px, /* Cloud 1 */
+        var(--scroll-clouds, 0px) 100px, var(--scroll-clouds, 0px) 116px, var(--scroll-clouds, 0px) 132px; /* Cloud 2 */
+    background-repeat: repeat-x;
+    opacity: 0.85;
+}
+
+/* Level 1: Pixel Art Trees and Benches */
+.bg-level-1::after {
+    content: '';
+    position: absolute;
+    bottom: 13.33%; /* Exactly at 96/720 */
+    left: 0; width: 100%; height: 300px;
+    background-image:
+        /* --- TREE --- */
+        /* Trunk details */
+        linear-gradient(to right, transparent 140px, #4a3018 140px, #4a3018 148px, #654321 148px, #654321 160px, transparent 160px),
+        /* Leaves Light */
+        linear-gradient(to right, transparent 110px, #20a020 110px, #20a020 190px, transparent 190px),
+        /* Leaves Mid */
+        linear-gradient(to right, transparent 90px, #108010 90px, #108010 210px, transparent 210px),
+        /* Leaves Dark */
+        linear-gradient(to right, transparent 100px, #006000 100px, #006000 200px, transparent 200px),
+        /* Leaves Top */
+        linear-gradient(to right, transparent 130px, #20a020 130px, #20a020 170px, transparent 170px),
+
+        /* --- BENCH --- */
+        /* Backrest */
+        linear-gradient(to right, transparent 400px, #c87a30 400px, #c87a30 480px, transparent 480px),
+        /* Backrest Supports */
+        linear-gradient(to right, transparent 410px, #303030 410px, #303030 416px, transparent 416px, transparent 464px, #303030 464px, #303030 470px, transparent 470px),
+        /* Seat */
+        linear-gradient(to right, transparent 396px, #a05a20 396px, #a05a20 484px, transparent 484px),
+        /* Legs */
+        linear-gradient(to right, transparent 410px, #303030 410px, #303030 416px, transparent 416px, transparent 464px, #303030 464px, #303030 470px, transparent 470px);
+        
+    background-size:
+        600px 64px, /* Trunk */
+        600px 32px, /* Leaves Light (bottom) */
+        600px 64px, /* Leaves Mid */
+        600px 32px, /* Leaves Dark (shadow base) */
+        600px 32px, /* Leaves Top */
+        
+        600px 12px, /* Backrest */
+        600px 24px, /* Backrest Supports */
+        600px 12px, /* Seat */
+        600px 20px; /* Legs */
+        
+    background-position:
+        var(--scroll-trees, 0px) bottom, /* Trunk */
+        var(--scroll-trees, 0px) calc(100% - 64px), /* Leaves Light */
+        var(--scroll-trees, 0px) calc(100% - 96px), /* Leaves Mid */
+        var(--scroll-trees, 0px) calc(100% - 160px), /* Leaves Dark */
+        var(--scroll-trees, 0px) calc(100% - 192px), /* Leaves Top */
+        
+        var(--scroll-trees, 0px) calc(100% - 56px), /* Backrest */
+        var(--scroll-trees, 0px) calc(100% - 32px), /* Backrest Supports */
+        var(--scroll-trees, 0px) calc(100% - 20px), /* Seat */
+        var(--scroll-trees, 0px) bottom; /* Legs */
+        
+    background-repeat: repeat-x;
+    image-rendering: pixelated;
+}
+
+/* Level 2: City (Night & Neon) */
+.bg-level-2 {
+    background: linear-gradient(to bottom, #0F2027 0%, #203A43 50%, #2C5364 100%);
+}
+.bg-level-2::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-image: 
+        radial-gradient(1px 1px at 10% 10%, white, transparent),
+        radial-gradient(1px 1px at 20% 40%, white, transparent),
+        radial-gradient(1px 1px at 30% 20%, white, transparent),
+        radial-gradient(1px 1px at 50% 50%, white, transparent),
+        radial-gradient(1px 1px at 70% 30%, white, transparent),
+        radial-gradient(1px 1px at 90% 80%, white, transparent);
+    background-size: 200px 200px;
+    animation: twinkle 5s infinite;
+}
+.bg-level-2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        /* Building Windows (Grid) */
+        repeating-linear-gradient(to bottom, transparent 0, transparent 40px, rgba(241, 196, 15, 0.4) 40px, rgba(241, 196, 15, 0.4) 45px),
+        repeating-linear-gradient(to right, transparent 0, transparent 30px, rgba(241, 196, 15, 0.4) 30px, rgba(241, 196, 15, 0.4) 35px),
+        /* Varied Building Silhouettes */
+        linear-gradient(to top, #050505 0%, #1a1a1a 100%),
+        linear-gradient(to top, #080808 0%, #111 100%),
+        linear-gradient(to top, #000 0%, #222 100%);
+    background-size: 
+        200px 100%, 200px 100%, /* Windows */
+        150px 60%, 250px 45%, 180px 75%; /* Buildings */
+    background-position: 
+        0 0, 0 0, 
+        10% 100%, 40% 100%, 75% 100%;
+    background-repeat: repeat-x, repeat-x, no-repeat, no-repeat, no-repeat;
+    opacity: 0.6;
+    mask-image: linear-gradient(to bottom, transparent 20%, black 80%);
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+}
+
+/* Level 3: Beach (Sunset) */
+/* Level 3: Beach (Premium Pixel Art Daytime) */
+.bg-level-3 {
+    background-color: #4CB1F7; /* Bright sky */
+    background-image: 
+        /* --- CLOUDS --- */
+        /* Cloud 1 (Big) */
+        linear-gradient(to right, transparent 100px, white 100px, white 220px, transparent 220px),
+        linear-gradient(to right, transparent 120px, white 120px, white 200px, transparent 200px),
+        linear-gradient(to right, transparent 80px, white 80px, white 240px, transparent 240px),
+        /* Cloud 1 Shadow */
+        linear-gradient(to right, transparent 90px, #B6E3FF 90px, #B6E3FF 230px, transparent 230px),
+        
+        /* Cloud 2 (Small) */
+        linear-gradient(to right, transparent 500px, white 500px, white 600px, transparent 600px),
+        linear-gradient(to right, transparent 480px, white 480px, white 620px, transparent 620px),
+        
+        /* --- SUN (Pixel Art Circle) --- */
+        linear-gradient(#FFD54F, #FFD54F),
+        linear-gradient(#FFD54F, #FFD54F),
+        linear-gradient(#FFD54F, #FFD54F),
+        
+        /* --- SKY HORIZON GRADIENT --- */
+        linear-gradient(to top, #B6E3FF 0%, transparent 100%);
+        
+    background-size:
+        /* Cloud 1 */
+        800px 24px, 800px 24px, 800px 24px,
+        /* Cloud 1 Shadow */
+        800px 8px,
+        /* Cloud 2 */
+        800px 16px, 800px 16px,
+        /* Sun */
+        60px 100px, 100px 60px, 80px 80px,
+        /* Horizon */
+        100% 250px;
+        
+    background-position:
+        /* Cloud 1 */
+        var(--scroll-sky, 0px) 80px,
+        var(--scroll-sky, 0px) 56px,
+        var(--scroll-sky, 0px) 104px,
+        /* Cloud 1 Shadow */
+        var(--scroll-sky, 0px) 128px,
+        /* Cloud 2 */
+        var(--scroll-sky, 0px) 160px,
+        var(--scroll-sky, 0px) 176px,
+        /* Sun */
+        970px 100px, 950px 120px, 960px 110px,
+        /* Horizon */
+        0 bottom;
+        
+    background-repeat: repeat-x, repeat-x, repeat-x, repeat-x, repeat-x, repeat-x, no-repeat, no-repeat, no-repeat, repeat-x;
+}
+
+.bg-level-3::before {
+    /* Pixel Art Ocean */
+    content: '';
+    position: absolute;
+    bottom: 120px; /* Sits right above the sand */
+    left: 0; width: 100%; height: 280px;
+    background-color: #064CA8; /* Base is Deep Ocean */
+    background-image:
+        /* 1. Foam on the beach (Frontmost) */
+        linear-gradient(to right, #FFFFFF 30px, transparent 30px, transparent 80px, #FFFFFF 80px, #FFFFFF 120px, transparent 120px),
+        /* 2. Shallow sea base */
+        linear-gradient(to top, #00A5F9 0%, #00A5F9 100%),
+        /* 3. Mid sea waves */
+        linear-gradient(to right, transparent 40px, #00A5F9 40px, #00A5F9 80px, transparent 80px, transparent 160px, #00A5F9 160px, #00A5F9 200px, transparent 200px),
+        /* 4. Mid sea base */
+        linear-gradient(to top, #0076D1 0%, #0076D1 100%),
+        /* 5. Deep sea waves */
+        linear-gradient(to right, #0076D1 20px, transparent 20px, transparent 100px, #0076D1 100px, #0076D1 140px, transparent 140px);
+        
+    background-size:
+        160px 8px,  /* Foam */
+        100% 50px,  /* Shallow sea base */
+        300px 4px,  /* Mid waves */
+        100% 120px, /* Mid sea base */
+        200px 4px;  /* Deep waves */
+        
+    background-position:
+        var(--scroll-trees, 0px) bottom, /* Foam moves with foreground */
+        0 bottom, /* Shallow base */
+        calc(var(--scroll-clouds, 0px) * 1.5) calc(100% - 80px), /* Mid waves */
+        0 bottom, /* Mid base */
+        var(--scroll-clouds, 0px) calc(100% - 160px); /* Deep waves */
+        
+    background-repeat: repeat-x;
+}
+
+.bg-level-3::after {
+    /* Pixel Art Sand Beach */
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; width: 100%; height: 120px; /* Covers the 96px ground block */
+    background-color: #FCE19B; /* Light sand base */
+    background-image:
+        /* Sand texture dots */
+        linear-gradient(to right, #F0C06A 4px, transparent 4px, transparent 60px, #F0C06A 60px, #F0C06A 68px, transparent 68px),
+        linear-gradient(to right, transparent 30px, #F0C06A 30px, #F0C06A 34px, transparent 34px, transparent 100px, #F0C06A 100px, #F0C06A 108px, transparent 108px),
+        /* Wet sand / Shadow near bottom */
+        linear-gradient(to top, #E2A646 0%, #E2A646 20px, #F0C06A 20px, #F0C06A 40px, transparent 40px);
+        
+    background-size:
+        120px 4px,
+        180px 4px,
+        100% 100%;
+        
+    background-position:
+        var(--scroll-ground, 0px) 40px,
+        var(--scroll-ground, 0px) 80px,
+        0 bottom;
+        
+    background-repeat: repeat-x, repeat-x, no-repeat;
+}
+
+@keyframes moveClouds {
+    from { transform: translateX(0); }
+    to { transform: translateX(100%); }
+}
+
+#game-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    image-rendering: pixelated; /* Essential for platformer feel */
+}
+
+/* HUD Styles */
+#hud {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    padding: 20px;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.hud-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.hud-stat {
+    background: #000;
+    border: 4px solid #444;
+    padding: 8px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.5);
+}
+
+.hud-stat .icon {
+    font-size: 1.5rem;
+}
+
+.hud-stat .value {
+    color: var(--accent);
+    font-family: var(--font-title);
+    font-size: 1.4rem;
+}
+
+.hud-inventory {
+    position: absolute;
+    bottom: 10px; 
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    background: #000;
+    padding: 8px;
+    border: 4px solid #444;
+}
+
+.inventory-slot {
+    width: 48px;
+    height: 48px;
+    background: #222;
+    border: 2px solid #444;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    image-rendering: pixelated;
+}
+
+.inventory-slot.selected {
+    border-color: var(--accent);
+    background: #333;
+    box-shadow: inset 0 0 10px var(--accent);
+    transform: translateY(-4px);
+}
+
+.slot-number {
+    font-size: 10px;
+    color: #888;
+    position: absolute;
+    top: 4px;
+    left: 6px;
+}
+
+.slot-count {
+    position: absolute;
+    bottom: 4px;
+    right: 6px;
+    font-size: 0.9rem;
+    color: white;
+    background: rgba(0,0,0,0.6);
+    padding: 2px 4px;
+    border-radius: 4px;
+    font-family: 'Outfit', sans-serif;
+}
+
+.item-texture {
+    width: 80%;
+    height: 80%;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 4px rgba(0,0,0,0.5));
+}
+
+.item-glass { border-bottom: 4px solid #27ae60; }
+.item-paper { border-bottom: 4px solid #2980b9; }
+.item-plastic { border-bottom: 4px solid #c0392b; }
+.item-metal { border-bottom: 4px solid #f1c40f; }
+
+/* Screen Overlays */
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0,0,0,0.85);
+    z-index: 20;
+}
+
+.menu-box {
+    background: #111;
+    border: 8px solid #333;
+    outline: 8px solid #000;
+    padding: 40px;
+    text-align: center;
+    max-width: 600px;
+    width: 90%;
+    box-shadow: 15px 15px 0 rgba(0,0,0,0.5);
+}
+
+.menu-box h2 {
+    font-family: 'Press Start 2P', cursive;
+    color: var(--accent);
+    margin-bottom: 30px;
+    font-size: 1.5rem;
+}
+
+@keyframes slideUp {
+    from { transform: translateY(50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.game-title {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 3rem;
+    margin-bottom: 40px;
+    color: var(--light);
+    text-shadow: 6px 6px 0 var(--primary-dark);
+    line-height: 1.4;
+}
+
+.game-title span {
+    color: var(--primary);
+}
+
+/* Loading Bar */
+.loading-bar-container {
+    width: 100%;
+    height: 32px;
+    background: #000;
+    margin: 20px 0;
+    border: 4px solid #333;
+}
+
+#loading-fill {
+    width: 0%;
+    height: 100%;
+    background: var(--primary);
+    box-shadow: inset -4px 0 0 #27ae60;
+}
+
+/* Buttons */
+.btn {
+    display: block;
+    width: 100%;
+    padding: 16px;
+    margin: 12px 0;
+    border: 4px solid #000;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 0.8rem;
+    cursor: pointer;
+    text-transform: uppercase;
+    position: relative;
+    box-shadow: inset -4px -4px 0 rgba(0,0,0,0.3), 4px 4px 0 rgba(0,0,0,0.5);
+    transition: transform 0.1s;
+    line-height: 1.2;
+}
+
+.btn:active, .btn.selected:active {
+    transform: translate(2px, 2px) scale(1.05);
+    box-shadow: inset 4px 4px 0 rgba(0,0,0,0.3);
+}
+
+.btn:hover, .btn.selected {
+    transform: scale(1.05);
+    background: var(--accent) !important;
+    color: #000 !important;
+    box-shadow: 0 0 15px var(--accent), inset -4px -4px 0 rgba(0,0,0,0.3);
+    z-index: 10;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+}
+
+.btn-secondary {
+    background: #7f8c8d;
+    color: white;
+}
+
+.btn-secondary:hover {
+    background: #95a5a6;
+}
+
+.char-preview {
+    display: block;
+    width: 64px;
+    height: 64px;
+    margin: 10px auto 0;
+    image-rendering: pixelated;
+    object-fit: contain;
+}
+
+.btn-char {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Level Previews (Thumbnails) */
+.level-thumb {
+    width: 100%;
+    height: 80px;
+    margin-bottom: 12px;
+    border: 4px solid #000;
+    image-rendering: pixelated;
+    background-size: cover;
+    background-position: center;
+}
+
+.thumb-level-1 {
+    background-color: #55b4ff;
+    background-image: linear-gradient(to top, #20a028 30%, #55b4ff 30%);
+}
+
+.thumb-level-2 {
+    background-image: url('./texturas/bg_2.png');
+}
+
+.thumb-level-3 {
+    background-color: #FCE19B;
+    background-image: linear-gradient(to top, #FCE19B 40%, #00A5F9 40%);
+}
+
+.thumb-level-4 {
+    background-color: #2c3e50;
+    background-image: linear-gradient(to top, #1a1a1a 40%, #2c3e50 40%);
+}
+
+.btn-level {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Form Inputs */
+.pixel-input {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 0.8rem;
+    padding: 12px;
+    background: #000;
+    color: var(--accent);
+    border: 4px solid var(--light);
+    outline: none;
+    text-align: center;
+    text-transform: none;
+}
+
+.pixel-input:hover, .pixel-input.selected {
+    border-color: #f1c40f !important;
+    box-shadow: 0 0 15px #f1c40f, inset -4px -4px 0 rgba(0,0,0,0.3);
+    transform: scale(1.02);
+}
+
+.pixel-input::placeholder {
+    color: #666;
+}
+
+.pixel-input:focus {
+    border-color: var(--accent);
+}
+
+/* Utils */
+.hidden {
+    display: none !important;
+}
+
+#game-controls-info {
+    margin-top: 20px;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 10px;
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+#boss-warning {
+    position: absolute;
+    top: 25%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 100;
+    pointer-events: none;
+    display: none; /* Controlled by logic */
+}
+
+#boss-warning:not(.hidden) {
+    display: block;
+    animation: slideDownWarning 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.warning-content {
+    background: #c0392b;
+    border: 6px solid #000;
+    outline: 4px solid #c0392b;
+    padding: 20px 40px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 10px 10px 0 rgba(0,0,0,0.5);
+    animation: flashRed 0.8s infinite;
+}
+
+.warning-icon {
+    font-size: 2.5rem;
+    filter: drop-shadow(2px 2px 0 #000);
+}
+
+.warning-text {
+    font-family: 'Press Start 2P', cursive;
+    color: #fff;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    text-shadow: 3px 3px 0 #000;
+    letter-spacing: 2px;
+}
+
+@keyframes flashRed {
+    0%, 100% { background: #c0392b; outline-color: #c0392b; }
+    50% { background: #e74c3c; outline-color: #e74c3c; }
+}
+
+@keyframes slideDownWarning {
+    from { transform: translate(-50%, -200%); opacity: 0; }
+    to { transform: translate(-50%, -50%); opacity: 1; }
+}
+
+#shield-notification {
+    position: absolute;
+    bottom: 20%;
+    left: 50%;
+    transform: translate(-50%, 0);
+    z-index: 110;
+    pointer-events: none;
+    display: none;
+}
+
+#shield-notification:not(.hidden) {
+    display: block;
+    animation: slideUpShield 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.shield-content {
+    background: #2980b9;
+    border: 6px solid #f1c40f;
+    outline: 4px solid #2980b9;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 10px 10px 0 rgba(0,0,0,0.5);
+    max-width: 500px;
+    text-align: center;
+}
+
+.shield-icon {
+    font-size: 3rem;
+    filter: drop-shadow(3px 3px 0 #000);
+}
+
+.shield-text {
+    font-family: 'Press Start 2P', cursive;
+    color: #fff;
+    font-size: 0.8rem;
+    line-height: 1.6;
+    text-shadow: 2px 2px 0 #000;
+}
+
+@keyframes slideUpShield {
+    from { transform: translate(-50%, 200%); opacity: 0; }
+    to { transform: translate(-50%, 0); opacity: 1; }
+}
+
+/* Virtual Keyboard */
+#virtual-keyboard {
+    position: fixed;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #111;
+    border: 4px solid var(--light);
+    padding: 15px;
+    z-index: 2000;
+    box-shadow: 0 0 30px rgba(0,0,0,0.8);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+}
+
+#virtual-keyboard.active {
+    display: flex;
+}
+
+.kb-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.kb-key {
+    width: 45px;
+    height: 45px;
+    background: #333;
+    color: white;
+    border: 2px solid #555;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    text-transform: none;
+}
+
+.kb-key.selected {
+    background: var(--accent);
+    color: #000;
+    border-color: white;
+    transform: scale(1.1);
+}
+
+.kb-key.wide {
+    width: 100px;
+    font-size: 10px;
+}
+
+.kb-key.extra-wide {
+    width: 210px;
+}

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SuperEco — Salve o Meio Ambiente!</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Outfit:wght@300;400;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+    <meta name="description" content="SuperEco — Um jogo de plataforma educativo sobre reciclagem e preservação ambiental.">
+</head>
+<body>
+    <div id="game-container">
+        <div id="game-bg"></div>
+        <canvas id="game-canvas"></canvas>
+        
+        <!-- HUD Overlay -->
+        <div id="hud" class="hidden">
+            <div class="hud-top">
+                <div class="hud-stat" id="stat-lives">
+                    <span class="icon">❤️</span> <span class="value">3</span>
+                </div>
+                <div class="hud-stat" id="stat-score">
+                    <span class="label">SCORE:</span> <span class="value">000000</span>
+                </div>
+                <div class="hud-stat" id="stat-trash">
+                    <span class="icon">🗑️</span> <span class="value">0/0</span>
+                </div>
+            </div>
+            <div class="hud-inventory" id="inventory-bar">
+                <!-- Items will be injected here -->
+            </div>
+        </div>
+
+        <!-- Boss Warning -->
+        <div id="boss-warning" class="hidden">
+            <div class="warning-content">
+                <span class="warning-icon">⚠️</span>
+                <span class="warning-text">O Boss está se aproximando!</span>
+            </div>
+        </div>
+
+        <!-- Shield Notification -->
+        <div id="shield-notification" class="hidden">
+            <div class="shield-content">
+                <span class="shield-icon">🛡️</span>
+                <span class="shield-text">Parabéns! O Curso de Administração te patrocinou e você ganhou mais 3 corações!</span>
+            </div>
+        </div>
+
+        <!-- Screens -->
+        <div id="screen-overlay" class="screen">
+            <!-- Content injected via JS: Loading, Main Menu, Char Select, etc. -->
+            <div id="menu-content" class="menu-box">
+                <h1 class="game-title">Super<span>Eco</span></h1>
+                <div class="loading-bar-container">
+                    <div id="loading-fill"></div>
+                </div>
+                <p id="loading-text">Iniciando motores ecológicos...</p>
+            </div>
+        </div>
+
+        <div id="pause-menu" class="screen hidden">
+            <div class="menu-box">
+                <h2>PAUSADO</h2>
+                <button class="btn btn-primary" id="btn-resume">CONTINUAR</button>
+                <button class="btn btn-secondary" id="btn-restart">REINICIAR</button>
+                <button class="btn btn-secondary" id="btn-quit">SAIR</button>
+            </div>
+        </div>
+
+        <!-- Virtual Keyboard -->
+        <div id="virtual-keyboard">
+            <div id="kb-content"></div>
+        </div>
+    </div>
+    <div id="game-controls-info">
+        CONTROLES: SETAS/WASD: MOVIMENTAR | ESPAÇO: ATACAR | ESC: PAUSA | Q/E: TROCAR ITEM
+    </div>
+
+    <!-- Game Logic -->
+    <!-- Engine -->
+    <script src="js/engine/AssetLoader.js"></script>
+    <script src="js/engine/AudioManager.js"></script>
+    <script src="js/engine/Input.js"></script>
+    <script src="js/engine/Camera.js"></script>
+    <script src="js/engine/Physics.js"></script>
+
+    <!-- Base Entities -->
+    <script src="js/entities/Entity.js"></script>
+    
+    <!-- Derived Entities -->
+    <script src="js/entities/Player.js"></script>
+    <script src="js/entities/Enemy.js"></script>
+    <script src="js/entities/Projectile.js"></script>
+    <script src="js/entities/TrashItem.js"></script>
+    <script src="js/entities/RecyclingBin.js"></script>
+    
+    <!-- Specific Characters and Enemies -->
+    <script src="js/entities/enemies/Crawler.js"></script>
+    <script src="js/entities/enemies/Boss.js"></script>
+    <script src="js/characters/Ze.js"></script>
+    <script src="js/characters/Michael.js"></script>
+    <script src="js/characters/Sandro.js"></script>
+    <script src="js/characters/Anielle.js"></script>
+
+    <!-- World and Main -->
+    <script src="js/world/BaseLevel.js"></script>
+    <script src="js/world/Level1.js"></script>
+    <script src="js/world/Level2.js"></script>
+    <script src="js/world/Level3.js"></script>
+    <script src="js/world/Level4.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
