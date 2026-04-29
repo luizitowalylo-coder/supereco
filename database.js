@@ -1,19 +1,30 @@
 const mysql = require('mysql2/promise');
 const config = require('./config.json');
 
-const dbConfig = config.database;
+const dbConfig = {
+    host: process.env.DB_HOST || config.database.host,
+    user: process.env.DB_USER || config.database.user,
+    password: process.env.DB_PASSWORD || config.database.password,
+    database: process.env.DB_NAME || config.database.database,
+    port: process.env.DB_PORT || config.database.port || 3306
+};
 
 async function initDB() {
     try {
-        // Conexão inicial para criar o banco de dados caso não exista
-        const connection = await mysql.createConnection({
-            host: dbConfig.host,
-            user: dbConfig.user,
-            password: dbConfig.password
-        });
-        
-        await connection.query(`CREATE DATABASE IF NOT EXISTS \`${dbConfig.database}\`;`);
-        await connection.end();
+        // Conexão inicial para garantir o banco de dados (se for local ou permitido pelo provedor)
+        // Nota: Em provedores como PlanetScale ou Railway, o banco já costuma estar criado
+        try {
+            const connection = await mysql.createConnection({
+                host: dbConfig.host,
+                user: dbConfig.user,
+                password: dbConfig.password,
+                port: dbConfig.port
+            });
+            await connection.query(`CREATE DATABASE IF NOT EXISTS \`${dbConfig.database}\`;`);
+            await connection.end();
+        } catch (e) {
+            console.log("Tentativa de criação de DB ignorada ou falhou (comum em provedores cloud).");
+        }
 
         // Conexão com o banco de dados específico
         const pool = mysql.createPool({
